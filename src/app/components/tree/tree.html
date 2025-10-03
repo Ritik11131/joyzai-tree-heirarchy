@@ -1,0 +1,14 @@
+<ul>
+  <li>
+    <span style="color: red;">-</span> {{ node }}
+    @if(tree[node]){
+        <ul>
+            @for (child of tree[node]; track $index) {
+                <li>
+                 <app-tree [node]="child" [tree]="tree"></app-tree>
+                </li>
+            }
+        </ul>
+    }
+  </li>
+</ul>

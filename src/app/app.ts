@@ -1,12 +1,19 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Tree } from './components/tree/tree';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
+  standalone: true,
+  imports: [Tree],
+  template: `<app-tree [node]="'a'" [tree]="tree"></app-tree>`,
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('joyzai-hierarchy-tree');
+   tree: { [key: string]: string[] } = {
+    a: ['b', 'c'],
+    b: ['d', 'e'],
+    c: ['f', 'g'],
+    e: ['h', 'i'],
+    f: ['j', 'k']
+  };
 }
